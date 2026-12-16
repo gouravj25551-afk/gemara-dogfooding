@@ -1,0 +1,84 @@
+title: Gemara Specification Repository CI Controls
+metadata:
+  id: GEMARA.SPEC.CTL
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  description: >-
+    The checks gemaraproj/gemara already runs in CI, written down as controls
+    tied to the threats they mitigate.
+  version: 0.1.0
+  draft: true
+  author:
+    id: gouravj25551-afk
+    name: Gourav Jain
+    type: Human
+  mapping-references:
+    - id: GEMARA.SPEC.THR
+      title: Gemara Specification Repository Threats
+      version: 0.1.0
+  applicability-groups:
+    - id: pull-request
+      title: Pull request
+      description: Runs on every pull request to main.
+    - id: release
+      title: Release
+      description: Must hold before a tagged release is published.
+
+groups:
+  - id: GEMARA.SPEC.CTL.CI
+    title: Continuous integration checks
+    description: Automated checks in .github/workflows/ci.yml and the Makefile.
+
+controls:
+  - id: GEMARA.SPEC.CTL01
+    title: Schemas evaluate, are formatted and the module is tidy
+    objective: Never merge a schema change that leaves the module unusable.
+    group: GEMARA.SPEC.CTL.CI
+    threats:
+      - reference-id: GEMARA.SPEC.THR
+        entries:
+          - reference-id: GEMARA.SPEC.THR01
+    assessment-requirements:
+      - id: GEMARA.SPEC.CTL01.AR01
+        text: "`make tidycheck`, `make cuefmtcheck` and `make lintcue` MUST pass before merge."
+        applicability: ["pull-request", "release"]
+  - id: GEMARA.SPEC.CTL02
+    title: Fixtures prove what the schema accepts and rejects
+    objective: Every schema change keeps good-* fixtures valid and bad-* fixtures invalid.
+    group: GEMARA.SPEC.CTL.CI
+    threats:
+      - reference-id: GEMARA.SPEC.THR
+        entries:
+          - reference-id: GEMARA.SPEC.THR02
+    assessment-requirements:
+      - id: GEMARA.SPEC.CTL02.AR01
+        text: "`make test` MUST pass before merge."
+        applicability: ["pull-request", "release"]
+      - id: GEMARA.SPEC.CTL02.AR02
+        text: A change to a schema constraint MUST add or update at least one good-* or bad-* fixture.
+        applicability: ["pull-request"]
+        recommendation: Not automated today; a reviewer checks it. Candidate for a CI check.
+  - id: GEMARA.SPEC.CTL03
+    title: Breaking changes are detected against the last v1 release
+    objective: Adopters can upgrade within v1 without their artifacts breaking.
+    group: GEMARA.SPEC.CTL.CI
+    threats:
+      - reference-id: GEMARA.SPEC.THR
+        entries:
+          - reference-id: GEMARA.SPEC.THR03
+    assessment-requirements:
+      - id: GEMARA.SPEC.CTL03.AR01
+        text: "`make breaking-check` MUST pass, or the change MUST be listed in .oasdiff-allow with a reason."
+        applicability: ["pull-request", "release"]
+  - id: GEMARA.SPEC.CTL04
+    title: The project's own security-insights.yml is valid
+    objective: What the project says about its own security posture is machine-checkable.
+    group: GEMARA.SPEC.CTL.CI
+    threats:
+      - reference-id: GEMARA.SPEC.THR
+        entries:
+          - reference-id: GEMARA.SPEC.THR04
+    assessment-requirements:
+      - id: GEMARA.SPEC.CTL04.AR01
+        text: "`make lintinsights` MUST pass before merge."
+        applicability: ["pull-request", "release"]

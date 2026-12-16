@@ -1,0 +1,70 @@
+title: Gemara Specification Repository Threats
+metadata:
+  id: GEMARA.SPEC.THR
+  type: ThreatCatalog
+  gemara-version: "1.6.0"
+  description: Failure modes that would undermine the capabilities in GEMARA.SPEC.CAP.
+  version: 0.1.0
+  draft: true
+  author:
+    id: gouravj25551-afk
+    name: Gourav Jain
+    type: Human
+  mapping-references:
+    - id: GEMARA.SPEC.CAP
+      title: Gemara Specification Repository Capabilities
+      version: 0.1.0
+
+groups:
+  - id: GEMARA.SPEC.THR.DRIFT
+    title: Design drift
+    description: The published schema stops matching what the project promised.
+  - id: GEMARA.SPEC.THR.SUPPLY
+    title: Supply chain
+    description: Something the repository pulls in at build time is not what it expects.
+
+threats:
+  - id: GEMARA.SPEC.THR01
+    title: Schema that does not compile or is not formatted is merged
+    description: >-
+      A change leaves a .cue file that fails to evaluate, or an untidy cue.mod,
+      so the next published module cannot be used to validate anything.
+    group: GEMARA.SPEC.THR.DRIFT
+    capabilities:
+      - reference-id: GEMARA.SPEC.CAP
+        entries:
+          - reference-id: GEMARA.SPEC.CAP01
+  - id: GEMARA.SPEC.THR02
+    title: Schema accepts invalid artifacts or rejects valid ones
+    description: >-
+      A constraint is loosened or tightened by mistake, so good-* fixtures
+      fail or bad-* fixtures pass, and adopters get wrong validation results.
+    group: GEMARA.SPEC.THR.DRIFT
+    capabilities:
+      - reference-id: GEMARA.SPEC.CAP
+        entries:
+          - reference-id: GEMARA.SPEC.CAP01
+  - id: GEMARA.SPEC.THR03
+    title: Breaking change ships in a minor release
+    description: >-
+      A field is removed, renamed or made required in a v1.x release, so
+      artifacts that validated yesterday fail after an upgrade.
+    group: GEMARA.SPEC.THR.DRIFT
+    capabilities:
+      - reference-id: GEMARA.SPEC.CAP
+        entries:
+          - reference-id: GEMARA.SPEC.CAP02
+  - id: GEMARA.SPEC.THR04
+    title: Security Insights schema fetched at lint time is substituted
+    description: >-
+      `make lintinsights` downloads schema.cue from ossf/security-insights-spec
+      by git tag (v2.1.0) with no checksum. Tags can be moved, so the file the
+      linter trusts is not pinned to specific content. Pinning was proposed in
+      gemaraproj/gemara#618 and closed as not planned (lintinsights mostly runs
+      in CI), so this belongs in the project's Policy as an accepted risk, not
+      as a missing control.
+    group: GEMARA.SPEC.THR.SUPPLY
+    capabilities:
+      - reference-id: GEMARA.SPEC.CAP
+        entries:
+          - reference-id: GEMARA.SPEC.CAP03

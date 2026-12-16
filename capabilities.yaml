@@ -1,0 +1,39 @@
+title: Gemara Specification Repository Capabilities
+metadata:
+  id: GEMARA.SPEC.CAP
+  type: CapabilityCatalog
+  gemara-version: "1.6.0"
+  description: >-
+    What the gemaraproj/gemara repository does for its users. Written as a
+    pre-application exercise for the "Dogfooding Gemara's Onboarding" mentorship.
+  version: 0.1.0
+  draft: true
+  author:
+    id: gouravj25551-afk
+    name: Gourav Jain
+    type: Human
+
+groups:
+  - id: GEMARA.SPEC.CAP.SCHEMA
+    title: Schema publishing
+    description: Capabilities that let adopters validate artifacts against a stable, published schema.
+
+capabilities:
+  - id: GEMARA.SPEC.CAP01
+    title: Publish CUE schemas for every artifact type
+    description: >-
+      Adopters validate Gemara artifacts with `cue vet` against the module
+      github.com/gemaraproj/gemara published to the CUE Central Registry.
+    group: GEMARA.SPEC.CAP.SCHEMA
+  - id: GEMARA.SPEC.CAP02
+    title: Keep stable schemas backward compatible within a major version
+    description: >-
+      An artifact that validated against v1.x keeps validating against later
+      v1 releases, so adopters can upgrade without rewriting their catalogs.
+    group: GEMARA.SPEC.CAP.SCHEMA
+  - id: GEMARA.SPEC.CAP03
+    title: Describe the project's own security posture
+    description: >-
+      The repository publishes a machine-readable security-insights.yml so
+      adopters can assess the project itself.
+    group: GEMARA.SPEC.CAP.SCHEMA
