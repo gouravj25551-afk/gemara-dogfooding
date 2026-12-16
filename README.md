@@ -2,6 +2,7 @@
 
 **Author:** Gourav Jain ([@gouravj25551-afk](https://github.com/gouravj25551-afk))
 **Written:** December 2026, as pre-work for the LFX "Dogfooding Gemara's Onboarding" mentorship
+**Full project proposal:** [PROPOSAL.md](PROPOSAL.md)
 **Gemara version:** v1.6.0 · **CUE:** v0.18.1 (Homebrew) · **OS:** macOS
 
 ## Why I did this
@@ -36,7 +37,7 @@ After the tutorial I made the mistakes I'd expect a new author to make and wrote
 | `gemara-version: "1.5.0"` validated against v1.6.0 | Accepted silently | Any string is accepted. Open question in [gemara#686](https://github.com/gemaraproj/gemara/issues/686). |
 | `author.type: human` (lowercase) | Rejected, `conflicting values "Human" and "human"` | Clear enough once you see it. |
 
-**Possible docs fix:** a short "Reading validation errors" reference page that maps the four or five most common CUE messages to plain language (`incomplete value` → required field missing, `empty disjunction` → value not in the allowed list, `_xValidation."i-j-k"` → which entry). The tutorial already teaches one of them well, so this would extend a pattern that works.
+**Possible docs fix (filed as [website#104](https://github.com/gemaraproj/website/issues/104)):** a short "Reading validation errors" reference page that maps the four or five most common CUE messages to plain language (`incomplete value` → required field missing, `empty disjunction` → value not in the allowed list, `_xValidation."i-j-k"` → which entry). The tutorial already teaches one of them well, so this would extend a pattern that works.
 
 ## 3. Writing Gemara for Gemara
 
